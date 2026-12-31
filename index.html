@@ -3341,7 +3341,9 @@
     });
 
     /* Print CV */
-    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
+    document.getElementById("print-cv-btn").addEventListener("click", () => {
+      window.open("./saravanan-cv.pdf", "_blank", "noopener,noreferrer");
+    });
 
     /* Motion Toggle */
     document.getElementById("motion-toggle").addEventListener("click", () => {
