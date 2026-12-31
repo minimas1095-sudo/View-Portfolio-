@@ -881,7 +881,6 @@
     }
 
     .portrait-frame-bg {
-      display: none;
       position: absolute;
       inset: 14px -14px -14px 14px;
       border-radius: var(--radius-lg);
@@ -893,11 +892,11 @@
     .portrait-card {
       position: relative;
       z-index: 1;
-      border-radius: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      overflow: visible;
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
       aspect-ratio: 4 / 5;
       display: flex;
       flex-direction: column;
@@ -914,13 +913,7 @@
     }
 
     .portrait-card.has-photo img { display: block; }
-    .portrait-card img,
-    .about-photo img {
-      object-fit: cover;
-      object-position: 51% 12%;
-      -webkit-mask-image: radial-gradient(ellipse 78% 84% at 50% 46%, #000 68%, transparent 100%);
-      mask-image: radial-gradient(ellipse 78% 84% at 50% 46%, #000 68%, transparent 100%);
-    }
+    
 
     .portrait-card.has-photo .portrait-placeholder { display: none; }
 
@@ -1594,11 +1587,11 @@
     }
 
     .about-photo {
-      border-radius: 0;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: none;
-      background: transparent;
-      box-shadow: none;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-md);
       aspect-ratio: 4 / 5;
       display: flex;
       align-items: center;
@@ -3351,9 +3344,7 @@
     });
 
     /* Print CV */
-    document.getElementById("print-cv-btn").addEventListener("click", () => {
-      window.open("./saravanan-cv.pdf", "_blank", "noopener,noreferrer");
-    });
+    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 
     /* Motion Toggle */
     document.getElementById("motion-toggle").addEventListener("click", () => {
